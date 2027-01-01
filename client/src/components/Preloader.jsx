@@ -36,28 +36,18 @@ const Preloader = () => {
   return (
     <div
       id="site-preloader"
-      className={`fixed inset-0 z-[999999] flex items-center justify-center overflow-hidden bg-[#141414] transition-transform duration-[1600ms] ease-in-out ${
+      className={`fixed inset-0 z-[999999] flex items-center justify-center overflow-hidden bg-[#000000] px-6 transition-transform duration-[1600ms] ease-in-out ${
         slideUp ? "-translate-y-full pointer-events-none" : "translate-y-0"
       }`}
     >
       <div className="preloader-logo flex flex-col items-center justify-center">
-        {/* Agar aap ke paas logo image hai toh neeche <img> uncomment karke src lagayein */}
-        {/* <img
-          src="/logo.png"
-          alt="EventSphere"
-          className={`w-[200px] h-auto transition-all duration-[2500ms] ease-[cubic-bezier(.19,1,.22,1)] ${
-            logoAnimate ? "scale-100 opacity-100" : "scale-[4] opacity-0"
+        <img
+          src="/ESM-Logo.png"
+          alt="EventSphere Management"
+          className={`w-[280px] sm:w-[440px] md:w-[520px] h-auto object-contain transition-all duration-[2500ms] ease-[cubic-bezier(.19,1,.22,1)] ${
+            logoAnimate ? "scale-100 opacity-100" : "scale-[2.2] opacity-0"
           }`}
-        /> */}
-
-        {/* Montserrat Heading Brand Text */}
-        <span
-          className={`font-heading text-3xl sm:text-5xl font-bold tracking-tight text-[#ecebe4] transition-all duration-[2500ms] ease-[cubic-bezier(.19,1,.22,1)] ${
-            logoAnimate ? "scale-100 opacity-100" : "scale-[4] opacity-0"
-          }`}
-        >
-          EventSphere
-        </span>
+        />
       </div>
     </div>
   );

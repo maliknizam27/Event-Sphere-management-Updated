@@ -126,99 +126,208 @@
 
 // export default RegisterAttendee
 
-import React from "react";
-import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button"
+import {
+    Field,
+    FieldDescription,
+    FieldGroup,
+    FieldLabel,
+    FieldLegend,
+    FieldSeparator,
+    FieldSet,
+} from "@/components/ui/field"
 
-const stats = [
-  { label: "Expos Hosted", value: "50+" },
-  { label: "Verified Exhibitors", value: "1,200+" },
-  { label: "Registered Attendees", value: "25,000+" },
-  { label: "Partner Cities", value: "12" },
-];
+import { Input } from "@/components/ui/input"
+import api from "../../services/api"
+import { useState, useRef } from "react"
+import { useNavigate } from "react-router-dom"
 
-const features = [
-  {
-    title: "For Organizers",
-    tag: "Manage Expos",
-    description:
-      "Create expos, allocate booths on interactive floor plans, build schedules, and track real-time analytics from one dashboard.",
-  },
-  {
-    title: "For Exhibitors",
-    tag: "Reserve Booths",
-    description:
-      "Apply online, reserve preferred booths, upload company profiles and catalogs, and connect with organizers and neighboring brands.",
-  },
-  {
-    title: "For Attendees",
-    tag: "Explore Events",
-    description:
-      "Discover upcoming expos, search exhibitors by category, bookmark sessions, and get real-time schedule updates.",
-  },
-];
+const RegisterAttendee = () => {
 
-const About = () => {
-  return (
-    <section id="about" className="py-16 md:py-24 bg-zinc-50 dark:bg-[#191919]">
-      <div className="container mx-auto px-3 md:px-6 space-y-14">
-        <div className="max-w-2xl mx-auto text-center space-y-3">
-          <h2 className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-[#ecebe4]">
-            Why Choose EventSphere?
-          </h2>
-          <p className="text-zinc-600 dark:text-[#9e9d96]">
-            Traditional expos rely on manual registrations and scattered
-            communication. EventSphere brings organizers, exhibitors, and
-            attendees together in one seamless platform.
-          </p>
-        </div>
+    const navigate = useNavigate()
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          {stats.map((item) => (
-            <Card
-              key={item.label}
-              className="py-0 text-center bg-gradient-to-b from-white to-zinc-100 dark:from-[#262625] dark:to-[#1d1d1c] border-zinc-300 dark:border-[#343432] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-zinc-400 dark:hover:border-zinc-500"
-            >
-              <CardContent className="py-7 flex flex-col items-center justify-center">
-                <div className="text-3xl font-bold text-zinc-900 dark:text-white">
-                  {item.value}
-                </div>
-                <p className="text-sm text-zinc-600 dark:text-[#9e9d96] mt-1">
-                  {item.label}
-                </p>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+    const [name, setName] = useState("")
+    const [email, setEmail] = useState("")
+    const [password, setPassword] = useState("")
+    const [image, setImage] = useState(null)
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {features.map((feature) => (
+    const fileInputRef = useRef(null)
+
+    // Register Attendee
+    const handleSubmit = async (e) => {
+        e.preventDefault()
+
+        try {
+            const formData = new FormData()
+
+            formData.append("name", name)
+            formData.append("email", email)
+            formData.append("password", password)
+
+            if (image) {
+                formData.append("image", image)
+            }
+
+            const res = await api.post("/register", formData)
+
+            console.log(res)
+
+            // Reset after successful registration
+            setName("")
+            setEmail("")
+            setPassword("")
+            setImage(null)
+
+            if (fileInputRef.current) {
+                fileInputRef.current.value = ""
+            }
+
+        } catch (err) {
+            console.error(err)
+        }
+    }
+
+    return (
+        <div className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#020c0a] px-4 py-12">
+
+            {/* Background Image */}
             <div
-              key={feature.title}
-              className="group relative min-h-[230px] p-8 rounded-xl border border-zinc-300 dark:border-[#323230] bg-gradient-to-br from-white to-zinc-100 dark:from-[#252524] dark:to-[#1c1c1b] flex flex-col items-center justify-center text-center overflow-hidden shadow-sm transition-all duration-500 hover:rounded-none hover:scale-[1.03] hover:shadow-lg"
-            >
-              <div className="pointer-events-none absolute inset-0 border border-zinc-600 dark:border-zinc-300 opacity-0 rotate-6 transition-all duration-500 group-hover:inset-3.5 group-hover:opacity-100 group-hover:rotate-0" />
+                className="absolute inset-0 scale-110 bg-cover bg-center blur-[5px]"
+                style={{
+                    backgroundImage:
+                        "url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1920&q=85')"
+                }}
+            />
 
-              <div className="relative z-10 w-full">
-                <h3 className="text-xl font-bold text-zinc-900 dark:text-[#ecebe4]">
-                  {feature.title}
-                </h3>
+            {/* Dark Overlay */}
+            <div className="absolute inset-0 bg-[#020c0a]/80" />
 
-                <div className="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity,margin] duration-500 group-hover:grid-rows-[1fr] group-hover:opacity-100 group-hover:mt-3">
-                  <p className="min-h-0 overflow-hidden text-sm text-zinc-600 dark:text-[#9e9d96] leading-relaxed">
-                    {feature.description}
-                  </p>
-                </div>
-              </div>
+            {/* Registration Card */}
+            <div className="relative z-10 w-full max-w-md rounded-2xl border border-emerald-900/40 bg-[#04130f]/85 p-7 shadow-2xl backdrop-blur-xl">
 
-              <span className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 px-2 bg-zinc-100 dark:bg-[#1c1c1b] text-[9px] font-semibold uppercase tracking-[6px] text-zinc-700 dark:text-zinc-300 opacity-0 whitespace-nowrap transition-all duration-500 group-hover:opacity-100 group-hover:tracking-[3px]">
-                {feature.tag}
-              </span>
+                <form onSubmit={handleSubmit} encType="multipart/form-data">
+
+                    <FieldGroup>
+
+                        <FieldSet>
+
+                            <FieldLegend className="text-xl font-bold text-white">
+                                Register as Attendee
+                            </FieldLegend>
+
+                            <FieldDescription className="text-gray-400">
+                                Create your account to explore and register for upcoming expos.
+                            </FieldDescription>
+
+                            <FieldGroup>
+
+                                {/* Full Name */}
+                                <Field>
+                                    <FieldLabel htmlFor="name" className="text-gray-200">
+                                        Full Name
+                                    </FieldLabel>
+
+                                    <Input
+                                        id="name"
+                                        name="name"
+                                        placeholder="Enter your full name"
+                                        required
+                                        value={name}
+                                        onChange={(e) => setName(e.target.value)}
+                                        className="border-emerald-900/50 bg-[#061b15] text-white placeholder:text-gray-500"
+                                    />
+                                </Field>
+
+                                {/* Email */}
+                                <Field>
+                                    <FieldLabel htmlFor="email" className="text-gray-200">
+                                        Email Address
+                                    </FieldLabel>
+
+                                    <Input
+                                        id="email"
+                                        name="email"
+                                        type="email"
+                                        placeholder="example@gmail.com"
+                                        required
+                                        value={email}
+                                        onChange={(e) => setEmail(e.target.value)}
+                                        className="border-emerald-900/50 bg-[#061b15] text-white placeholder:text-gray-500"
+                                    />
+                                </Field>
+
+                                {/* Password */}
+                                <Field>
+                                    <FieldLabel htmlFor="password" className="text-gray-200">
+                                        Password
+                                    </FieldLabel>
+
+                                    <Input
+                                        id="password"
+                                        name="password"
+                                        type="password"
+                                        placeholder="Create your password"
+                                        required
+                                        value={password}
+                                        onChange={(e) => setPassword(e.target.value)}
+                                        className="border-emerald-900/50 bg-[#061b15] text-white placeholder:text-gray-500"
+                                    />
+                                </Field>
+
+                                {/* Profile Image */}
+                                <Field>
+                                    <FieldLabel htmlFor="profileImage" className="text-gray-200">
+                                        Profile Image
+                                    </FieldLabel>
+
+                                    <Input
+                                        ref={fileInputRef}
+                                        id="profileImage"
+                                        name="image"
+                                        type="file"
+                                        accept="image/*"
+                                        onChange={(e) => setImage(e.target.files[0] || null)}
+                                        className="border-emerald-900/50 bg-[#061b15] text-gray-300 file:text-emerald-400"
+                                    />
+                                </Field>
+
+                            </FieldGroup>
+
+                        </FieldSet>
+
+                        <FieldSeparator className="bg-emerald-900/50" />
+
+                        {/* Action Buttons */}
+                        <Field orientation="horizontal" className="justify-end">
+
+                            {/* Cancel - Go Back */}
+                            <Button
+                                type="button"
+                                variant="outline"
+                                onClick={() => navigate(-1)}
+                                className="border-emerald-900/50 bg-transparent text-white hover:bg-emerald-950"
+                            >
+                                Cancel
+                            </Button>
+
+                            {/* Register */}
+                            <Button
+                                type="submit"
+                                className="bg-emerald-500 font-semibold text-black hover:bg-emerald-400"
+                            >
+                                Register
+                            </Button>
+
+                        </Field>
+
+                    </FieldGroup>
+
+                </form>
+
             </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
 
-export default About;
+        </div>
+    )
+}
+
+export default RegisterAttendee
